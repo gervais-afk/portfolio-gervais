@@ -96,10 +96,24 @@ a:hover { color: var(--teal); }
   box-shadow: var(--paper-shadow);
   font-size: 10.5pt; line-height: 1.25;
 }
+@media screen {
+  /* Screen only: clip the teal disc to the sheet's rounded corners. Print pagination is never affected. */
+  .sheet { overflow: hidden; }
+}
 p { margin: 0 0 1mm; }
 
 /* ── Masthead ─────────────────────────────────────────────────────────────── */
-.identity { margin: -6.5mm -11mm 0; }
+.identity { margin: -6.5mm -11mm 0; position: relative; }
+/* Opaque teal disc behind portrait and bleeding onto the contact strip — the presentation PDF's signature geometry. */
+.identity::after {
+  content: "";
+  position: absolute; z-index: 2;
+  top: -33.85mm; right: -28.2mm;
+  width: 84.6mm; height: 84.6mm; border-radius: 50%;
+  background: #0F6B63;
+  print-color-adjust: exact; -webkit-print-color-adjust: exact;
+  pointer-events: none;
+}
 .identity-main {
   position: relative;
   display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
@@ -117,7 +131,7 @@ p { margin: 0 0 1mm; }
   overflow: hidden;
   border-radius: 4mm 4mm 0 0;
 }
-.identity-copy { grid-column: 1; grid-row: 1; min-width: 0; position: relative; }
+.identity-copy { grid-column: 1; grid-row: 1; min-width: 0; position: relative; z-index: 3; }
 h1 { margin: 0; line-height: 1.02; font-weight: 800; }
 .family-name {
   display: block; font-size: 30pt; letter-spacing: .085em; font-weight: 800;
@@ -129,7 +143,7 @@ h1 { margin: 0; line-height: 1.02; font-weight: 800; }
   display: block; font-size: 17.5pt; margin-top: 1.4mm; letter-spacing: .015em;
   font-weight: 300; color: #d8e4ec; overflow-wrap: anywhere;
 }
-.identity-target { grid-column: 1; grid-row: 2; min-width: 0; margin-top: 3mm; position: relative; }
+.identity-target { grid-column: 1; grid-row: 2; min-width: 0; margin-top: 3mm; position: relative; z-index: 3; }
 .target { color: #f2f7fa; margin: 0; font-size: 12.6pt; font-weight: 800; letter-spacing: -.01em; line-height: 1.35; overflow-wrap: anywhere; }
 .target::before {
   content: ""; display: block; width: 36px; height: 2.5px;
@@ -141,17 +155,23 @@ h1 { margin: 0; line-height: 1.02; font-weight: 800; }
 }
 .cv-photo {
   grid-column: 2; grid-row: 1 / span 2;
-  align-self: stretch; justify-self: end;
-  display: block; width: 31mm; height: auto; margin: -5mm -11mm -6mm 0;
+  align-self: center; justify-self: end;
+  position: relative; z-index: 3;
+  display: block; width: 31mm; height: auto; margin: 0;
   object-fit: cover; object-position: center 12%;
-  border-radius: 0; border-left: 2.2pt solid var(--teal); background: #22384a;
+  aspect-ratio: 4 / 5;
+  border-radius: 1.15mm; border: 0;
+  background: #22384a;
+  /* Fine light portrait ring over a teal gap — same construction as the presentation PDF. */
+  box-shadow: 0 0 0 .9mm #0F6B63, 0 0 0 1.18mm #D5DFE8;
   flex-shrink: 0;
 }
 
 /* ── Contact strip ────────────────────────────────────────────────────────── */
 address {
   padding: 2.2mm 11mm 1.6mm;
-  background: #fff; border-bottom: .5pt solid var(--line-soft);
+  position: relative; z-index: 3;
+  background: transparent; border-bottom: .5pt solid var(--line-soft);
   font-style: normal; font-size: 8pt;
 }
 .contact-row { display: grid; grid-template-columns: 1fr 1fr; align-items: center; column-gap: 4mm; row-gap: .8mm; margin-top: .9mm; font-size: 7.6pt; }
@@ -334,8 +354,9 @@ h3 {
   html, body { width: 210mm; margin: 0; padding: 0; background: #fff; }
   .toolbar, .download-note, .signoff, .notice { display: none !important; }
   .sheet {
-    width: 210mm; min-height: 297mm; margin: 0; padding: 6.5mm 11mm 7mm;
+    width: 210mm; height: 296.8mm; min-height: 296.8mm; margin: 0; padding: 6.5mm 11mm 7mm;
     display: flex; flex-direction: column;
+    overflow: hidden;
     border: 0; border-radius: 0; box-shadow: none;
   }
   /* Main column keeps its original typography. */
@@ -345,10 +366,16 @@ h3 {
     border-radius: 0;
     print-color-adjust: exact; -webkit-print-color-adjust: exact;
   }
-  .cv-photo { width: 31mm; margin: -5mm 0 -6mm 0; }
+  .cv-photo {
+    width: 31mm; margin: 0;
+    print-color-adjust: exact; -webkit-print-color-adjust: exact;
+  }
   .summary { line-height: 1.4; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .profile-section { margin-top: 1.8mm; }
   section { margin-top: 2mm; }
+  /* Main column shares the sidebar's full height: pin the last section (Expérience) to the bottom edge. */
+  .cv-main { display: flex; flex-direction: column; }
+  .cv-main > section:last-child { margin-top: auto; }
   .cv-columns { margin-top: 2mm; flex: 1 0 auto; grid-template-rows: 1fr; }
   .cv-sidebar { align-self: stretch; height: auto; }
   /* Only the left column is tightened, so the unbroken sheet still fills the page. */
