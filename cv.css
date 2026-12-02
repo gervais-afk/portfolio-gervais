@@ -150,24 +150,26 @@ h1 { margin: 0; line-height: 1.02; font-weight: 800; }
 
 /* ── Contact strip ────────────────────────────────────────────────────────── */
 address {
-  padding: 3mm 11mm 2.2mm;
+  padding: 2.2mm 11mm 1.6mm;
   background: #fff; border-bottom: .5pt solid var(--line-soft);
-  font-style: normal; font-size: 9pt;
+  font-style: normal; font-size: 8pt;
 }
-.contact-row { display: grid; grid-template-columns: 1fr 1fr; align-items: center; column-gap: 4mm; row-gap: 1.1mm; margin-top: 1.4mm; font-size: 8.6pt; }
-.contact-row:first-child { display: flex; justify-content: space-between; gap: 3mm; margin-top: 0; font-size: 9pt; }
-.contact-row + .contact-row { border-top: .5pt dotted var(--line-soft); padding-top: 1.4mm; }
-.contact { display: inline-flex; align-items: center; gap: 1.6mm; text-decoration: none; white-space: nowrap; color: #33414d; }
+.contact-row { display: grid; grid-template-columns: 1fr 1fr; align-items: center; column-gap: 4mm; row-gap: .8mm; margin-top: .9mm; font-size: 7.6pt; }
+.contact-row:first-child { display: flex; justify-content: space-between; gap: 3mm; margin-top: 0; font-size: 8.5pt; }
+.contact-row + .contact-row { border-top: .5pt dotted var(--line-soft); padding-top: .9mm; }
+.contact { display: inline-flex; align-items: center; gap: 1.4mm; text-decoration: none; white-space: nowrap; color: #33414d; }
 .contact:hover { color: var(--teal-deep); }
-.contact svg { width: 3.1mm; height: 3.1mm; flex-shrink: 0; color: var(--teal); }
+.contact svg { width: 2.8mm; height: 2.8mm; flex-shrink: 0; color: var(--teal); }
 
 /* ── Summary ──────────────────────────────────────────────────────────────── */
 .summary {
-  margin: 3.4mm 0 0; padding: 2.8mm 4.5mm 2.8mm 5.5mm;
+  margin: 0; padding: 2.6mm 4.5mm;
   background: linear-gradient(180deg, #f2f8f6 0%, #ecf3f0 100%);
-  border: 1pt solid #dfe9e5; border-left: 2.6pt solid var(--teal); border-radius: 1.2mm;
-  line-height: 1.42; font-size: 9.6pt; color: #24333d;
+  border: 1pt solid #dfe9e5; border-radius: 1.2mm;
+  line-height: 1.46; font-size: 9.8pt; color: #24333d;
 }
+.profile-section { margin-inline: -1.5mm; margin-top: 2.4mm; }
+.profile-section h2 { margin-bottom: 1.4mm; }
 
 /* ── Columns & sections ───────────────────────────────────────────────────── */
 .cv-columns { display: grid; grid-template-columns: 32.5% minmax(0, 1fr); grid-template-rows: 1fr; column-gap: 5%; align-items: stretch; margin-top: 2.8mm; }

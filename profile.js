@@ -24,6 +24,7 @@ window.PORTFOLIO_PROFILE = {
       "subtitle": "Recherche opérationnelle · IA souveraine (Local-First) · Fondateur d’Archi Cam AI",
       "summary": "Applied AI Engineer, actuellement en deuxième année de M2 d’IA appliquée, titulaire d’un Master 1 professionnel en intelligence artificielle. Je conçois des systèmes RAG/GraphRAG, des architectures multi-agents et des outils d’automatisation Local-First, avec une rigueur issue du génie civil et de la sûreté aéroportuaire.",
       "labels": {
+        "profile": "Profil",
         "experience": "Expérience professionnelle",
         "projects": "Projets IA & Data",
         "skills": "Compétences techniques",
@@ -118,6 +119,7 @@ window.PORTFOLIO_PROFILE = {
       "subtitle": "Operations Research · Sovereign AI (Local-First) · Founder, Archi Cam AI",
       "summary": "Applied AI Engineer, currently in the second year of an M2 in Applied AI, holding a professional M1 in Artificial Intelligence. I build RAG/GraphRAG systems, multi-agent architectures and Local-First automation tools, with a discipline grounded in civil engineering and aviation security.",
       "labels": {
+        "profile": "Profile",
         "experience": "Professional experience",
         "projects": "AI & Data projects",
         "skills": "Technical skills",

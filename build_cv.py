@@ -261,6 +261,8 @@ def build_pdf(profile, lang):
                 p.c.linkURL(href, (x, p.y - 10, x + width, p.y + 2), relative=0)
         p.y -= 14
     p.y = H - 182
+    # Compact teal kicker — same label as the ATS/LaTeX/HTML variants.
+    p.text(f'<font color="{TEAL}"><b>{html.escape(data["labels"]["profile"].upper())}</b></font>', size=8, bold=True, after=2)
     p.text(html.escape(data['summary']), after=2)
     top = p.y - 4
     sidebar_width, gutter = 178, 20
@@ -421,7 +423,8 @@ def build_docx(profile, lang):
             if index: p.add_run('  ·  ').font.size = Pt(9.5)
             if href: docx_hyperlink(p, label, href)
             else: p.add_run(label).font.size = Pt(9.5)
-    para(data['summary'], before=3, after=2)
+    heading('profile')
+    para(data['summary'], before=0, after=2)
     for key in ['projects', 'experience']:
         heading(key)
         for index, e in enumerate(data[key], start=1): entry(e, index if key == 'projects' else None)
