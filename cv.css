@@ -116,8 +116,19 @@ p { margin: 0 0 1mm; }
   border-bottom: 2.6pt solid var(--teal);
   overflow: hidden;
   border-radius: 4mm 4mm 0 0;
+  isolation: isolate;
 }
-.identity-copy { grid-column: 1; grid-row: 1; min-width: 0; position: relative; }
+/* Soft teal disc behind the portrait — mirrors the presentation PDF's photographic masthead. */
+.identity-main::after {
+  content: "";
+  position: absolute; z-index: 0;
+  top: -24mm; right: -24mm;
+  width: 76mm; height: 76mm; border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, rgba(23, 138, 127, .52) 0%, rgba(18, 110, 101, .42) 46%, rgba(15, 107, 99, .22) 66%, rgba(15, 107, 99, 0) 78%);
+  print-color-adjust: exact; -webkit-print-color-adjust: exact;
+  pointer-events: none;
+}
+.identity-copy { grid-column: 1; grid-row: 1; min-width: 0; position: relative; z-index: 1; }
 h1 { margin: 0; line-height: 1.02; font-weight: 800; }
 .family-name {
   display: block; font-size: 30pt; letter-spacing: .085em; font-weight: 800;
@@ -129,7 +140,7 @@ h1 { margin: 0; line-height: 1.02; font-weight: 800; }
   display: block; font-size: 17.5pt; margin-top: 1.4mm; letter-spacing: .015em;
   font-weight: 300; color: #d8e4ec; overflow-wrap: anywhere;
 }
-.identity-target { grid-column: 1; grid-row: 2; min-width: 0; margin-top: 3mm; position: relative; }
+.identity-target { grid-column: 1; grid-row: 2; min-width: 0; margin-top: 3mm; position: relative; z-index: 1; }
 .target { color: #f2f7fa; margin: 0; font-size: 12.6pt; font-weight: 800; letter-spacing: -.01em; line-height: 1.35; overflow-wrap: anywhere; }
 .target::before {
   content: ""; display: block; width: 36px; height: 2.5px;
@@ -141,10 +152,15 @@ h1 { margin: 0; line-height: 1.02; font-weight: 800; }
 }
 .cv-photo {
   grid-column: 2; grid-row: 1 / span 2;
-  align-self: stretch; justify-self: end;
-  display: block; width: 31mm; height: auto; margin: -5mm -11mm -6mm 0;
+  align-self: center; justify-self: end;
+  position: relative; z-index: 1;
+  display: block; width: 31mm; height: auto; margin: 0;
   object-fit: cover; object-position: center 12%;
-  border-radius: 0; border-left: 2.2pt solid var(--teal); background: #22384a;
+  aspect-ratio: 4 / 5;
+  border-radius: 1.15mm; border: 0;
+  background: #22384a;
+  /* Fine light portrait ring over a navy gap — same construction as the presentation PDF. */
+  box-shadow: 0 0 0 .9mm #182C3C, 0 0 0 1.18mm #D5DFE8;
   flex-shrink: 0;
 }
 
@@ -345,7 +361,10 @@ h3 {
     border-radius: 0;
     print-color-adjust: exact; -webkit-print-color-adjust: exact;
   }
-  .cv-photo { width: 31mm; margin: -5mm 0 -6mm 0; }
+  .cv-photo {
+    width: 31mm; margin: 0;
+    print-color-adjust: exact; -webkit-print-color-adjust: exact;
+  }
   .summary { line-height: 1.4; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .profile-section { margin-top: 1.8mm; }
   section { margin-top: 2mm; }
