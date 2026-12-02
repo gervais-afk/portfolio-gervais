@@ -346,8 +346,10 @@ h3 {
     print-color-adjust: exact; -webkit-print-color-adjust: exact;
   }
   .cv-photo { width: 31mm; margin: -5mm 0 -6mm 0; }
-  .summary { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  .cv-columns { flex: 1 0 auto; grid-template-rows: 1fr; }
+  .summary { line-height: 1.4; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .profile-section { margin-top: 1.8mm; }
+  section { margin-top: 2mm; }
+  .cv-columns { margin-top: 2mm; flex: 1 0 auto; grid-template-rows: 1fr; }
   .cv-sidebar { align-self: stretch; height: auto; }
   /* Only the left column is tightened, so the unbroken sheet still fills the page. */
   .cv-sidebar {
@@ -366,8 +368,8 @@ h3 {
   .skill + .skill { padding-top: 1.6mm; }
   .skill strong { font-size: 6.8pt; margin-bottom: .7mm; }
   .award { font-size: 8.3pt; }
-  .project-entry { break-inside: avoid; }
-  .entry { break-inside: avoid; }
+  .project-entry { break-inside: avoid; margin-bottom: 1.5mm; }
+  .entry { break-inside: avoid; margin-bottom: 1.3mm; }
   h2, h3 { break-after: avoid; }
   a { text-decoration: none; color: inherit; }
   .contact { min-height: 0; }
