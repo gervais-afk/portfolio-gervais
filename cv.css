@@ -96,6 +96,10 @@ a:hover { color: var(--teal); }
   box-shadow: var(--paper-shadow);
   font-size: 10.5pt; line-height: 1.25;
 }
+@media screen {
+  /* Screen only: clip the teal disc to the sheet's rounded corners. Print pagination is never affected. */
+  .sheet { overflow: hidden; }
+}
 p { margin: 0 0 1mm; }
 
 /* ── Masthead ─────────────────────────────────────────────────────────────── */
