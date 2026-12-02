@@ -32,6 +32,18 @@ with sync_playwright() as pw:
             print(lang, width, state, 'violations:', len(result['violations']))
             if state != 'page':
                 page.keyboard.press('Escape')
+    # Standalone audio archive: same WCAG tags, including the on-demand player state.
+    for lang, width in [('fr',1440), ('en',390)]:
+        page.set_viewport_size({'width':width, 'height':1000})
+        page.goto('http://127.0.0.1:4173/archives.html?lang=' + lang)
+        page.evaluate('document.fonts.ready')
+        page.add_script_tag(path=str(AXE))
+        result = page.evaluate("""async () => {
+            const r = await axe.run(document, {runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});
+            return {violations:r.violations,incomplete:r.incomplete.map(x=>({id:x.id,nodes:x.nodes.length})),passes:r.passes.length};
+        }""")
+        results.append({'lang':lang,'width':width,'state':'archives',**result})
+        print(lang, width, 'archives violations:', len(result['violations']))
     browser.close()
 (OUT / 'axe_visual_refresh.json').write_text(json.dumps(results,ensure_ascii=False,indent=2),encoding='utf-8')
 assert not any(r['violations'] for r in results), 'See scratch/qa/axe_visual_refresh.json'

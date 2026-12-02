@@ -20,9 +20,9 @@ window.PORTFOLIO_PROFILE = {
   },
   "cv": {
     "fr": {
-      "title": "Ingénieur IA & Architecte Data",
-      "subtitle": "Systèmes RAG, Orchestration Agentique & Données",
-      "summary": "Ingénieur IA & Architecte Data, titulaire d’un Master professionnel en Intelligence Artificielle Appliquée : je conçois des systèmes de recherche documentaire (RAG, graphes), d’orchestration agentique et d’automatisation Data, avec une rigueur issue du génie civil et de la sûreté aéroportuaire.",
+      "title": "Applied AI Engineer · Multi-agents & GraphRAG",
+      "subtitle": "Python · IA souveraine (Local-First) · Fondateur d’Archi Cam AI",
+      "summary": "Applied AI Engineer, actuellement en deuxième année de M2 d’IA appliquée, titulaire d’un Master 1 professionnel en intelligence artificielle. Je conçois des systèmes RAG/GraphRAG, des architectures multi-agents et des outils d’automatisation Local-First, avec une rigueur issue du génie civil et de la sûreté aéroportuaire.",
       "labels": {
         "experience": "Expérience professionnelle",
         "projects": "Projets IA & Data",
@@ -50,59 +50,62 @@ window.PORTFOLIO_PROFILE = {
       "projects": [
         {
           "title": "K1-MathInfo",
-          "context": "Projet Master pour le département de mathématiques et informatique de l’Université de Ngaoundéré (en binôme ; contribution personnelle transversale).",
+          "context": "Projet professionnel de M1 · Université de Ngaoundéré · binôme avec ABDOUL AZIZ Hamadou.",
           "details": [
-            "525 travaux (2010–2026) : recherche hybride avec références et abstention ; recommandations explicables par Jaccard pondéré.",
-            "Entrepôt en étoile à six dimensions pour l’OLAP."
+            "525 travaux (2010–2026) : recherche hybride avec références, abstention et recommandations Jaccard explicables.",
+            "Graphe Neo4j et entrepôt en étoile à six dimensions pour les analyses OLAP."
           ]
         },
         {
           "title": "Archi Cam AI",
-          "context": "Projet personnel · IA appliquée au BTP · Préparé pour la candidature au Google Africa Applied AI Lab.",
+          "context": "Projet entrepreneurial · IA appliquée au BTP · candidature Google Africa Applied AI Lab.",
           "details": [
-            "Chiffrage, métrés, DQE et calculs métier : développement d’outils en lien direct avec ma formation en génie civil."
+            "Plans / IFC → métrés → chiffrage : géométrie, calculs métier et préparation des DQE.",
+            "Fondateur : modélisation géométrique et développement des outils de chiffrage."
           ]
         },
         {
           "title": "Dataset Automator",
-          "context": "Prototype individuel développé dans le cadre du Google Cloud #AllThingsAgentic Hackathon.",
+          "context": "Prototype individuel · Google Cloud #AllThingsAgentic Hackathon.",
           "details": [
-            "Automatisation du profilage, du nettoyage de fichiers CSV et de la comparaison de modèles tabulaires sur un flux reproductible.",
-            "Application de règles métier, suivi des expériences et génération de notebooks Jupyter documentés et prêts à l’exécution."
+            "CSV → comparaison de modèles → notebook Jupyter documenté, dans un workflow reproductible.",
+            "TypeScript/Zod, Python/MCP, Optuna et MLflow pour l’orchestration et le suivi."
           ]
         }
       ],
       "skills": [
         {
           "label": "IA & Recherche",
-          "text": "PyTorch, RAG / recherche hybride, Adversarial ML (FGSM), Antigravity, Claude, Codex, Motion design avec IA"
+          "text": "RAG/GraphRAG, multi-agents, recommandation, PyTorch, FGSM"
         },
         {
           "label": "Ingénierie & Agents",
-          "text": "Python, TypeScript, FastAPI, Genkit, CrewAI, MCP/FastMCP, Docker, pytest, Zod"
+          "text": "Python, TypeScript, FastAPI, Genkit, CrewAI, MCP, Next.js, Docker, pytest, Zod"
         },
         {
           "label": "Données & MLOps",
-          "text": "SQL, PostgreSQL/pgvector, SQLite, Neo4j/Cypher, Cassandra, MongoDB, OLAP, scikit-learn, Optuna, MLflow, nbformat, SHA-256"
+          "text": "SQL, PostgreSQL/pgvector, Neo4j, Cassandra, MongoDB, OLAP, scikit-learn, Optuna, MLflow"
         }
       ],
       "education": [
         {
-          "title": "Master Professionnel · Intelligence Artificielle Appliquée",
-          "date": "Déc. 2025–2027 · en cours",
+          "title": "Master professionnel · Intelligence artificielle appliquée — M2 en cours (2e année)",
+          "date": "2025–2027",
           "details": [
-            "Univ. de Ngaoundéré · Cours : ML, Big Data, Vision, NoSQL, Ontologies, Cybersécurité, Droit & Éthique IA, Prompt Engineering, Comm. des organisations, Entrepreneuriat."
+            "Université de Ngaoundéré · Dépt. de mathématiques et informatique.",
+            "M2 (2e année) : imagerie, IoT, TAL/RAG, recommandation & agents, finance quantitative, agri/logistique, projet tutoré, stage/mémoire.",
+            "M1 (obtenu, pro en IA) : data mining, NoSQL/ontologies, RL, stats bayésiennes, LLM, ML/multi-agents, vision, sécurité de l’IA."
           ]
         },
         {
-          "title": "Licence & BTS · Génie Civil, option bâtiment",
+          "title": "Licence & BTS · Génie civil, option bâtiment",
           "date": "2015–2016",
           "details": [
-            "ISTDI / IUC Douala · Cameroun · Cours : Résistance des matériaux, calcul de structures, métrés et gestion de chantier."
+            "ISTDI / IUC Douala · Cameroun · Résistance des matériaux, calcul de structures, métrés et gestion de chantier."
           ]
         }
       ],
-      "languages": "Français natif · Anglais intermédiaire : lecture et compréhension orale ; expression orale simple.",
+      "languages": "Français natif · Anglais intermédiaire : lecture, écoute ; expression orale simple.",
       "award": "Attestation d’Excellence & Intégrité · CCAA, 2023.",
       "files": {
         "pdf": "KOA_MARIE_GERVAIS_NELLY_CV_FR.pdf",
@@ -111,9 +114,9 @@ window.PORTFOLIO_PROFILE = {
       }
     },
     "en": {
-      "title": "AI Engineer & Data Architect",
-      "subtitle": "RAG Systems, Agentic Orchestration & Data",
-      "summary": "AI Engineer & Data Architect holding a Professional Master’s in Applied Artificial Intelligence: I build document retrieval (RAG, graphs), agentic orchestration and data automation tools, backed by civil engineering and aviation security discipline.",
+      "title": "Applied AI Engineer · Multi-Agent Systems & GraphRAG",
+      "subtitle": "Python · Sovereign AI (Local-First) · Founder, Archi Cam AI",
+      "summary": "Applied AI Engineer, currently in the second year of an M2 in Applied AI, holding a professional M1 in Artificial Intelligence. I build RAG/GraphRAG systems, multi-agent architectures and Local-First automation tools, with a discipline grounded in civil engineering and aviation security.",
       "labels": {
         "experience": "Professional experience",
         "projects": "AI & Data projects",
@@ -141,59 +144,62 @@ window.PORTFOLIO_PROFILE = {
       "projects": [
         {
           "title": "K1-MathInfo",
-          "context": "Master’s project for the Department of Mathematics and Computer Science, University of Ngaoundéré (two-person team; cross-functional development contribution).",
+          "context": "M1 professional project · University of Ngaoundéré · two-person team with ABDOUL AZIZ Hamadou.",
           "details": [
-            "525 works (2010–2026): hybrid search with references and abstention; explainable weighted Jaccard recommendations.",
-            "Six-dimension star-schema warehouse for OLAP."
+            "525 works (2010–2026): hybrid retrieval with references, abstention and explainable Jaccard recommendations.",
+            "Neo4j graph and six-dimension star schema for OLAP analysis."
           ]
         },
         {
           "title": "Archi Cam AI",
-          "context": "Personal project · AI applied to construction · Prepared for the Google Africa Applied AI Lab application.",
+          "context": "Entrepreneurial project · Applied AI for construction · Google Africa Applied AI Lab application.",
           "details": [
-            "Cost estimation, quantity takeoff, bills of quantities (DQE) and domain calculations: developing tools directly informed by my civil engineering education."
+            "Plans / IFC → quantity takeoffs → estimates: geometry, domain calculations and bill-of-quantities preparation.",
+            "Founder: geometric modelling and development of estimation tools."
           ]
         },
         {
           "title": "Dataset Automator",
-          "context": "Individual prototype developed for the Google Cloud #AllThingsAgentic Hackathon.",
+          "context": "Individual prototype · Google Cloud #AllThingsAgentic Hackathon.",
           "details": [
-            "Automated CSV profiling, cleaning and classical model comparison within a reproducible workflow.",
-            "Business rule application, experiment tracking and generation of documented, execution-ready Jupyter notebooks."
+            "CSV → model comparison → documented Jupyter notebook in a reproducible workflow.",
+            "TypeScript/Zod, Python/MCP, Optuna and MLflow for orchestration and tracking."
           ]
         }
       ],
       "skills": [
         {
           "label": "AI & Retrieval",
-          "text": "PyTorch, RAG / hybrid search, Adversarial ML (FGSM), Antigravity, Claude, Codex, AI motion design"
+          "text": "RAG/GraphRAG, multi-agent systems, recommendations, PyTorch, FGSM"
         },
         {
           "label": "Engineering & Agents",
-          "text": "Python, TypeScript, FastAPI, Genkit, CrewAI, MCP/FastMCP, Docker, pytest, Zod"
+          "text": "Python, TypeScript, FastAPI, Genkit, CrewAI, MCP, Next.js, Docker, pytest, Zod"
         },
         {
           "label": "Data & MLOps",
-          "text": "SQL, PostgreSQL/pgvector, SQLite, Neo4j/Cypher, Cassandra, MongoDB, OLAP, scikit-learn, Optuna, MLflow, nbformat, SHA-256"
+          "text": "SQL, PostgreSQL/pgvector, Neo4j, Cassandra, MongoDB, OLAP, scikit-learn, Optuna, MLflow"
         }
       ],
       "education": [
         {
-          "title": "Master Professionnel · Applied Artificial Intelligence",
-          "date": "Dec. 2025–2027 · in progress",
+          "title": "Professional Master’s · Applied AI — M2 in progress (2nd year)",
+          "date": "2025–2027",
           "details": [
-            "Univ. of Ngaoundéré · Coursework: ML, Big Data, Vision, NoSQL, Ontologies, AI Security, Law & Ethics, Prompt Engineering, Org. Comm. & Entrepreneurship."
+            "University of Ngaoundéré · Dept. of Mathematics and Computer Science.",
+            "M2 (2nd year): imaging, IoT, NLP/RAG, recommenders & agents, quantitative finance, agriculture/logistics, supervised project, internship/thesis.",
+            "M1 (held, professional in AI): data mining, NoSQL/ontologies, RL, Bayesian statistics, LLMs, ML/multi-agent systems, vision and AI security."
           ]
         },
         {
-          "title": "Licence & BTS · Civil Engineering, building specialisation",
+          "title": "Bachelor’s · Civil Engineering, building specialisation",
           "date": "2015–2016",
           "details": [
-            "ISTDI / IUC Douala · Cameroon · Coursework: Structural mechanics, building design, quantity surveying and site management."
+            "ISTDI / IUC Douala · Cameroon · Structural mechanics, building design, quantity surveying and site management."
           ]
         }
       ],
-      "languages": "Native French · Intermediate English: reading and listening comprehension; basic spoken communication.",
+      "languages": "Native French · Intermediate English: reading and listening; basic speaking.",
       "award": "Attestation of Excellence & Integrity · CCAA, 2023.",
       "files": {
         "pdf": "KOA_MARIE_GERVAIS_NELLY_CV_EN.pdf",

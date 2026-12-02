@@ -12,7 +12,7 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const menu = $('.menu-toggle');
   const nav = $('#main-nav');
-  const targets = {secondary: '#secondary-projects', journey: '#journey', skills: '#skill-cards', articles: '#article-cards'};
+  const targets = {secondary: '#secondary-projects', journey: '#journey', skills: '#skill-cards', articles: '#article-cards', coursework: '#coursework'};
   function closeMenu(returnFocus = false) {
     menu.setAttribute('aria-expanded', 'false');
     menu.setAttribute('aria-label', content[lang].ui.menu);
@@ -37,11 +37,11 @@
     document.querySelectorAll('[data-lang]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === lang)));
     document.querySelectorAll('[data-cv-page]').forEach(link => {link.href = 'cv.html?lang=' + lang;});
     document.querySelectorAll('[data-cv-download]').forEach(link => {link.href = `KOA_MARIE_GERVAIS_NELLY_CV_${lang.toUpperCase()}.pdf`;});
+    document.querySelectorAll('[data-archives-page]').forEach(link => {link.href = 'archives.html?lang=' + lang;});
     $('.dialog-close').setAttribute('aria-label', ui.close);
     menu.setAttribute('aria-label', menu.getAttribute('aria-expanded') === 'true' ? ui.close_menu : ui.menu);
     nav.setAttribute('aria-label', lang === 'fr' ? 'Navigation principale' : 'Main navigation');
     $('.portrait-frame img').alt = (lang === 'fr' ? 'Portrait de ' : 'Portrait of ') + 'KOA Marie Gervais Nelly';
-    $('#archive-player').setAttribute('aria-label', lang === 'fr' ? 'Synthèse audio NotebookLM' : 'NotebookLM audio summary');
     $('#copy-status').textContent = '';
     if (openProject) $('#project-dialog-content').innerHTML = render.detail(data, openProject);
     if (updateUrl) {
@@ -167,28 +167,6 @@
       $('#copy-status').textContent = content[lang].ui.copy_failed;
     }
   });
-  // No audio source or request until the visitor explicitly opens the archive.
-  const audioFiles = [
-    'podcast_notebooklm_deep_dive.m4a',
-    'Bâtir_une_IA_souveraine_sans_hallucinations.m4a',
-    'IA_sans_cloud_du_BTP_au_Sahel.m4a',
-    'L’IA_souveraine_et_déterministe_sans_cloud.m4a',
-    'Offline_AI_for_African_Construction_and_Health.m4a',
-    'Sovereign_AI_for_air-gapped_aviation_security.m4a'
-  ];
-  const audio = $('#archive-player');
-  function selectAudio() {
-    audio.pause();
-    audio.src = 'assets/audio/' + encodeURIComponent(audioFiles[Number($('#audio-select').value)]);
-    $('.audio-status').textContent = '';
-    audio.load();
-  }
-  $('#audio-details').addEventListener('toggle', event => {
-    if (event.target.open && !audio.getAttribute('src')) selectAudio();
-    if (!event.target.open) audio.pause();
-  });
-  $('#audio-select').addEventListener('change', selectAudio);
-  audio.addEventListener('error', () => {$('.audio-status').textContent = content[lang].ui.audio_error;});
   $('#year').textContent = new Date().getFullYear();
   // Vercel Web Analytics (cookieless page views), only on the Vercel deployment.
   if (location.hostname.endsWith('.vercel.app')) {
@@ -267,7 +245,7 @@
     const revealTargets = document.querySelectorAll([
       '.section-heading', '.discipline-rail', '.project-card', '.other-heading', '.secondary-card',
       '.about-intro', '.journey-item', '.skill-card', '.learning-note', '.article-card',
-      '.audio-archive', '.contact-grid > div'
+      '.archive-teaser', '.contact-grid > div'
     ].join(','));
     let entranceObserver;
     function showAll() {
