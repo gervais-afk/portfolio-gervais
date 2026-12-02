@@ -42,8 +42,8 @@
     ats.textContent = lang === 'fr' ? 'PDF candidature' : 'Application PDF';
     ats.setAttribute('aria-label', lang === 'fr' ? 'PDF candidature — Télécharger le CV français, une colonne et sans photo' : 'Application PDF — Download the English CV, one column and no photo');
     document.getElementById('download-note').textContent = lang === 'fr'
-      ? 'Présentation : deux colonnes avec photo. Candidature : une colonne, sans photo, pour les plateformes de recrutement. Même contenu ; aucune garantie de classement ATS.'
-      : 'Presentation: two columns with a photo. Application: one column, no photo, for recruitment platforms. Same content; no guarantee of ATS ranking.';
+      ? 'Deux fichiers, un seul CV, même contenu — PDF présentation : avec photo, deux colonnes, pour montrer le CV à une personne. PDF candidature : une colonne, sans photo, pensé pour les plateformes de recrutement. Aucun outil ne garantit un passage ATS.'
+      : 'Two files, one CV, same content — Presentation PDF: with photo, two columns, for showing your CV to a person. Application PDF: one column, no photo, designed for recruitment platforms. No tool guarantees ATS success.';
     docx.setAttribute('aria-label', lang === 'fr' ? 'Télécharger le CV Word français (DOCX)' : 'Download English Word CV (DOCX)');
     document.getElementById('print-cv').textContent = lang === 'fr' ? 'Imprimer' : 'Print';
     const signoff = document.getElementById('signoff-text');

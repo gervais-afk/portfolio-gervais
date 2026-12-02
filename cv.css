@@ -141,13 +141,11 @@ h1 { margin: 0; line-height: 1.02; font-weight: 800; }
 }
 .cv-photo {
   grid-column: 2; grid-row: 1 / span 2;
-  display: block; width: 26mm; height: 32.5mm; object-fit: cover; object-position: center 15%;
-  flex-shrink: 0; border-radius: 2mm; background: #22384a;
-  outline: none;
-  box-shadow:
-    0 0 0 2pt #172b3a,
-    0 0 0 3.4pt rgba(143, 214, 203, .65),
-    0 24pt 34pt -16pt rgba(0, 0, 0, .6);
+  align-self: stretch; justify-self: end;
+  display: block; width: 31mm; height: auto; margin: -5mm -11mm -6mm 0;
+  object-fit: cover; object-position: center 12%;
+  border-radius: 0; border-left: 2.2pt solid var(--teal); background: #22384a;
+  flex-shrink: 0;
 }
 
 /* ── Contact strip ────────────────────────────────────────────────────────── */
@@ -279,7 +277,7 @@ h3 {
   .given-names { font-size: 23px; }
   .target { font-size: 17px; }
   .target-sub { font-size: 13px; }
-  .cv-photo { width: 84px; height: 106px; border-radius: 3px; }
+  .cv-photo { align-self: start; width: 88px; height: 110px; margin: 0; border-radius: 4px; border-left: 0; }
   .summary { margin-top: 22px; font-size: 12.5px; line-height: 1.7; padding: 16px; }
   .cv-columns { column-gap: 5%; margin-top: 22px; }
   .cv-sidebar { padding: 16px; margin: 0; }
@@ -320,7 +318,7 @@ h3 {
   .given-names { font-size: 19px; max-width: 190px; }
   .target { font-size: 14.5px; max-width: none; }
   .target-sub { font-size: 12px; }
-  .cv-photo { width: 66px; height: 84px; }
+  .cv-photo { width: 72px; height: 92px; margin: 0; border-radius: 4px; border-left: 0; }
   address { padding: 12px 16px 10px; }
   .contact-row { grid-template-columns: 1fr; gap: 5px; }
   .contact-row:first-child { gap: 5px 15px; }
@@ -334,16 +332,60 @@ h3 {
   html, body { width: 210mm; margin: 0; padding: 0; background: #fff; }
   .toolbar, .download-note, .signoff, .notice { display: none !important; }
   .sheet {
-    width: 210mm; min-height: 297mm; margin: 0; padding: 6.5mm 11mm 7mm;
+    width: 210mm; min-height: 0; margin: 0; padding: 5.5mm 10mm 6mm;
+    font-size: 8.8pt; line-height: 1.18;
     border: 0; border-radius: 0; box-shadow: none;
   }
-  .identity { margin: -6.5mm -11mm 0; }
-  .identity-main { border-radius: 0; }
-  .identity-main, .cv-sidebar, .summary, .stack, .project-entry:hover {
+  .family-name { -webkit-text-fill-color: #fff; background: none; font-size: 23pt; }
+  .given-names { font-size: 14pt; margin-top: 1mm; }
+  .identity { margin: -5.5mm -10mm 0; }
+  .identity-main {
+    border-radius: 0; padding: 4.5mm 10mm 5mm; column-gap: 7mm;
     print-color-adjust: exact; -webkit-print-color-adjust: exact;
   }
-  .project-entry { break-inside: avoid; }
+  .cv-photo { width: 28mm; margin: -4.5mm -10mm -5mm 0; }
+  .target { font-size: 10.6pt; }
+  .target::before { height: 2px; margin-bottom: 3.2pt; }
+  .target-sub { font-size: 8.3pt; margin-top: 1mm; line-height: 1.35; }
+  address { padding: 2mm 10mm 1.6mm; font-size: 7.6pt; }
+  .contact-row { font-size: 6.9pt; margin-top: .9mm; row-gap: .7mm; padding-top: .9mm; }
+  .contact-row:first-child { font-size: 7.3pt; padding-top: 0; }
+  .contact { min-height: 0; }
+  .contact svg { width: 2.6mm; height: 2.6mm; }
+  .summary {
+    margin-top: 2mm; padding: 1.9mm 3.2mm; font-size: 8pt; line-height: 1.28;
+    print-color-adjust: exact; -webkit-print-color-adjust: exact;
+  }
+  .cv-columns { margin-top: 1.6mm; column-gap: 4.5%; }
+  section { margin-top: 1.4mm; }
+  .cv-columns section:first-child { margin-top: .3mm; }
+  h2 { font-size: 8.4pt; gap: 2mm; padding-bottom: 1mm; margin-bottom: 1.1mm; letter-spacing: .14em; }
+  h2::before { flex-basis: 12px; height: 2px; }
+  h2::after { height: .75px; }
+  .cv-sidebar {
+    padding: 1.8mm 2.8mm 2.2mm; margin-inline: -1mm;
+    print-color-adjust: exact; -webkit-print-color-adjust: exact;
+  }
+  .cv-sidebar h2 { font-size: 7.2pt; gap: 1.8mm; margin-bottom: 1mm; }
+  .cv-sidebar h2::before { flex-basis: 10px; }
+  .cv-sidebar p, .cv-sidebar .entry, .skill { font-size: 6.8pt; line-height: 1.27; }
+  .cv-sidebar .entry { margin-bottom: 1mm; }
+  .skill { margin-bottom: 1mm; }
+  .skill + .skill { padding-top: 1mm; }
+  .skill strong { font-size: 6pt; margin-bottom: .5mm; }
+  .entry { margin-bottom: 1.1mm; break-inside: avoid; }
+  h3 { font-size: 8.5pt; margin-bottom: .5mm; }
+  .cv-sidebar h3 { font-size: 7.4pt; }
+  .date { font-size: 6pt; margin-top: .5mm; }
+  .context { font-size: 7.4pt; margin-bottom: .8mm; line-height: 1.28; }
+  .project-entry { padding: .7mm 0 .8mm 8.5mm; margin: 0 0 1.4mm -1mm; border-left-width: .6pt; }
+  .project-entry::before { left: 1.4mm; top: .7mm; font-size: 10.5pt; }
+  .project-entry h3 { font-size: 8.8pt; }
+  .project-details { font-size: 7.8pt; line-height: 1.32; padding-left: 2.6mm; }
+  .project-details li { margin-bottom: .4mm; }
+  .stack { font-size: 5.8pt; padding: .7mm 1.2mm; margin-top: .7mm; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .award { font-size: 6.8pt; }
+  .project-entry:hover { background: none; }
   h2, h3 { break-after: avoid; }
   a { text-decoration: none; color: inherit; }
-  .contact { min-height: 0; }
 }
