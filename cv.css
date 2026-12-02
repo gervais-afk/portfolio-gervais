@@ -354,8 +354,9 @@ h3 {
   html, body { width: 210mm; margin: 0; padding: 0; background: #fff; }
   .toolbar, .download-note, .signoff, .notice { display: none !important; }
   .sheet {
-    width: 210mm; min-height: 297mm; margin: 0; padding: 6.5mm 11mm 7mm;
+    width: 210mm; height: 296.8mm; min-height: 296.8mm; margin: 0; padding: 6.5mm 11mm 7mm;
     display: flex; flex-direction: column;
+    overflow: hidden;
     border: 0; border-radius: 0; box-shadow: none;
   }
   /* Main column keeps its original typography. */
