@@ -31,6 +31,7 @@ OUTPUT = ROOT
 NAVY, TEXT, MUTED = '#172B3A', '#343A40', '#52606D'
 PDF_ACCENT, CONTACT_BLUE = '#30363D', '#2167A5'
 PEARL, LINE = '#F3F5F7', '#D5DBE1'
+TEAL, GOLD = '#0F6B63', '#9A5B13'
 ATS_LABELS = {
     'fr': {'profile': 'Profil', 'projects': 'Projets'},
     'en': {'profile': 'Profile', 'projects': 'Projects'},
@@ -38,7 +39,7 @@ ATS_LABELS = {
 W, H = A4
 MARGIN = 34
 BODY = 10.5
-LEADING = 13.2
+LEADING = 12.6
 
 def load_profile():
     return json.loads((ROOT / 'profile.json').read_text(encoding='utf-8'))
@@ -56,9 +57,16 @@ def contacts(profile, lang):
     ]
 
 def register_fonts():
-    font_dir = Path('C:/Windows/Fonts')
-    for name, filename in [('CV', 'arial.ttf'), ('CV-Bold', 'arialbd.ttf')]:
-        pdfmetrics.registerFont(TTFont(name, str(font_dir / filename)))
+    """Use Arial on Windows and a metrically close, Unicode-safe fallback elsewhere."""
+    candidates = [
+        (Path('C:/Windows/Fonts/arial.ttf'), Path('C:/Windows/Fonts/arialbd.ttf')),
+        (Path('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'), Path('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf')),
+    ]
+    regular, bold = next(((normal, strong) for normal, strong in candidates if normal.is_file() and strong.is_file()), (None, None))
+    if regular is None:
+        raise FileNotFoundError('Arial or DejaVu Sans is required to build the CV PDFs')
+    pdfmetrics.registerFont(TTFont('CV', str(regular)))
+    pdfmetrics.registerFont(TTFont('CV-Bold', str(bold)))
     pdfmetrics.registerFontFamily('CV', normal='CV', bold='CV-Bold', italic='CV', boldItalic='CV-Bold')
 
 def icon(c, kind, x, y):
@@ -137,38 +145,45 @@ class PDFLayout:
         self.y -= after
 
     def heading(self, title):
-        self.y -= 1.5 if self.plain else (3.5 if self.sidebar else 9)
+        self.y -= 1.5 if self.plain else (2 if self.sidebar else 9)
         self.text(html.escape(title.upper()), size=11 if self.sidebar or self.plain else 12,
-                  bold=True, color=PDF_ACCENT, after=1.5 if self.plain else (3 if self.sidebar else 6))
+                  bold=True, color=PDF_ACCENT, after=1.5 if self.plain else (2 if self.sidebar else 6))
         if not self.plain:
+            # Short teal tick, then a fading hairline — editorial, not a plain rule.
+            self.c.setStrokeColor(colors.HexColor(TEAL))
+            self.c.setLineWidth(1.6)
+            self.c.line(self.x, self.y, self.x + 16, self.y)
             self.c.setStrokeColor(colors.HexColor(LINE))
             self.c.setLineWidth(.6)
-            self.c.line(self.x, self.y, self.x + self.width, self.y)
-            self.y -= 4.5 if self.sidebar else 9
+            self.c.line(self.x + 20, self.y, self.x + self.width, self.y)
+            self.y -= 3 if self.sidebar else 9
 
-    def entry(self, entry, project_index=None):
+    def entry(self, entry, project_index=None, size=BODY):
         project = project_index is not None
         indent = 8 if project else 0
+        small = round(size - 1, 1)
         title = html.escape(entry['title'])
-        rows = [(title, 11 if project else BODY, True, PDF_ACCENT, 4)]
+        if project and not self.plain:
+            title = f'<font color="{TEAL}">{project_index:02d}</font>&nbsp;&nbsp;' + title
+        rows = [(title, 11 if project else size, True, PDF_ACCENT, 4)]
         if 'date' in entry:
-            rows.append((html.escape(entry['date']), 9.5, False, MUTED, 3))
+            rows.append((html.escape(entry['date']), small, False, MUTED, 3))
         if 'context' in entry:
-            rows.append((html.escape(entry['context']), 9.5, False, MUTED, 2))
+            rows.append((html.escape(entry['context']), small, False, MUTED, 2))
         rows.extend(('&#8226; ' + html.escape(detail) if project else html.escape(detail),
-                     BODY, False, TEXT, 3 if project else 2) for detail in entry['details'])
+                     size, False, TEXT, 3 if project else 2) for detail in entry['details'])
         if 'stack' in entry:
-            rows.append((html.escape(entry['stack']), 9.5, True, PDF_ACCENT, 1))
+            rows.append((html.escape(entry['stack']), small, True, PDF_ACCENT, 1))
         if project:
             height = sum(self.paragraph(text, size, bold, color, indent)[1] + after for text, size, bold, color, after in rows) + 10
             top = self.y + 2
-            self.c.setStrokeColor(colors.HexColor(CONTACT_BLUE if project_index == 1 else LINE))
-            self.c.setLineWidth(1.2 if project_index == 1 else .6)
+            self.c.setStrokeColor(colors.HexColor(TEAL if project_index == 1 else LINE))
+            self.c.setLineWidth(1.6 if project_index == 1 else .6)
             self.c.line(self.x - 3, top, self.x - 3, top - height)
             self.y -= 4
         for text, size, bold, color, after in rows:
             self.text(text, size=size, bold=bold, color=color, after=after, indent=indent)
-        self.y -= 8 if project else (2 if self.sidebar else 4)
+        self.y -= 4 if project else (0 if self.sidebar else 4)
 
 def build_pdf(profile, lang):
     data = profile['cv'][lang]
@@ -177,17 +192,35 @@ def build_pdf(profile, lang):
     p.c.setTitle(profile['identity']['name'] + ' | ' + data['title'])
     p.c.setAuthor(profile['identity']['name'])
     identity = profile['identity']
-    # Photographic masthead: typography and geometry, not a flattened image of the CV.
+    # Photographic masthead: layered navy with a teal base rule, plus typography and geometry.
     p.c.setFillColor(colors.HexColor(NAVY))
     p.c.rect(0, H - 112, W, 112, fill=1, stroke=0)
+    p.c.setFillAlpha(.16)
+    p.c.setFillColor(colors.HexColor(TEAL))
+    p.c.circle(W - 40, H - 24, 120, fill=1, stroke=0)
+    p.c.setFillAlpha(1)
+    p.c.setFillColor(colors.HexColor(TEAL))
+    p.c.rect(0, H - 112, W, 3, fill=1, stroke=0)
     p.c.setFillColor(colors.white)
     p.c.setFont('CV-Bold', 27)
     p.c.drawString(MARGIN, H - 36, identity['familyName'])
     p.c.setFont('CV', 20)
     p.c.drawString(MARGIN, H - 61, identity['givenNames'])
+    # Short teal accent above the role line.
+    p.c.setStrokeColor(colors.HexColor(TEAL))
+    p.c.setLineWidth(2.2)
+    p.c.line(MARGIN, H - 74, MARGIN + 34, H - 74)
     p.c.setFillColor(colors.HexColor('#E3E9EF'))
-    p.c.setFont('CV-Bold', 13.5)
-    p.c.drawString(MARGIN, H - 88, data['title'])
+    title_size = 13.5
+    title_width = W - 2 * MARGIN - 90
+    while pdfmetrics.stringWidth(data['title'], 'CV-Bold', title_size) > title_width and title_size > 11:
+        title_size -= .25
+    p.c.setFont('CV-Bold', title_size)
+    p.c.drawString(MARGIN, H - 90, data['title'])
+    if data.get('subtitle'):
+        p.c.setFillColor(colors.HexColor('#8FD6CB'))
+        p.c.setFont('CV', 9)
+        p.c.drawString(MARGIN, H - 104, data['subtitle'])
     px, py, pw, ph = W - MARGIN - 72, H - 101, 72, 90
     # Fine light frame, restrained corner radius and an actual clipped portrait.
     p.c.setStrokeColor(colors.HexColor('#D5DFE8'))
@@ -228,6 +261,8 @@ def build_pdf(profile, lang):
                 p.c.linkURL(href, (x, p.y - 10, x + width, p.y + 2), relative=0)
         p.y -= 14
     p.y = H - 182
+    # Compact teal kicker — same label as the ATS/LaTeX/HTML variants.
+    p.text(f'<font color="{TEAL}"><b>{html.escape(data["labels"]["profile"].upper())}</b></font>', size=8, bold=True, after=2)
     p.text(html.escape(data['summary']), after=2)
     top = p.y - 4
     sidebar_width, gutter = 178, 20
@@ -246,15 +281,15 @@ def build_pdf(profile, lang):
     p.frame(MARGIN, sidebar_width, top, sidebar=True)
     p.heading(data['labels']['skills'])
     for item in data['skills']:
-        p.text(html.escape(item['label']), size=10, bold=True, color=PDF_ACCENT, after=1.5)
-        p.text(html.escape(item['text']), size=10, after=3.5)
+        p.text(html.escape(item['label']), size=9, bold=True, color=PDF_ACCENT, after=1.5)
+        p.text(html.escape(item['text']), size=9, after=2.5)
     p.heading(data['labels']['education'])
     for entry in data['education']:
-        p.entry(entry)
+        p.entry(entry, size=9)
     p.heading(data['labels']['additional'])
-    p.text(html.escape(data['languages']), size=10, after=2)
+    p.text(html.escape(data['languages']), size=9, after=2)
     p.heading(data['labels']['award'])
-    p.text(html.escape(data['award']), size=10, after=0, color=MUTED)
+    p.text(f'<font color="{GOLD}">★</font>&nbsp;' + html.escape(data['award']), size=9, after=0, color=MUTED)
     print(f'{lang.upper()} columns: main bottom {main_bottom:.1f} pt; sidebar bottom {p.y:.1f} pt')
     p.c.save()
     print(f'{lang.upper()} PDF: 1 page, body {BODY} pt, bottom {p.bottom:.1f} pt')
@@ -388,7 +423,8 @@ def build_docx(profile, lang):
             if index: p.add_run('  ·  ').font.size = Pt(9.5)
             if href: docx_hyperlink(p, label, href)
             else: p.add_run(label).font.size = Pt(9.5)
-    para(data['summary'], before=3, after=2)
+    heading('profile')
+    para(data['summary'], before=0, after=2)
     for key in ['projects', 'experience']:
         heading(key)
         for index, e in enumerate(data[key], start=1): entry(e, index if key == 'projects' else None)

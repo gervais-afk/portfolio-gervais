@@ -9,6 +9,7 @@ Desktop.ini
 .DS_Store
 
 # Python & dev cache
+.venv/
 __pycache__/
 *.pyc
 scratch/

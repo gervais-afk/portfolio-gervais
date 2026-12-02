@@ -2,22 +2,34 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://portfolio-gervais.vercel.app/</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://portfolio-gervais.vercel.app/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-gervais.vercel.app/?lang=en"/>
   </url>
   <url>
     <loc>https://portfolio-gervais.vercel.app/?lang=en</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://portfolio-gervais.vercel.app/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-gervais.vercel.app/?lang=en"/>
   </url>
   <url>
     <loc>https://portfolio-gervais.vercel.app/cv.html?lang=fr</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://portfolio-gervais.vercel.app/cv.html?lang=en</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://portfolio-gervais.vercel.app/archives.html?lang=fr</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://portfolio-gervais.vercel.app/archives.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-gervais.vercel.app/archives.html?lang=en"/>
+  </url>
+  <url>
+    <loc>https://portfolio-gervais.vercel.app/archives.html?lang=en</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://portfolio-gervais.vercel.app/archives.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio-gervais.vercel.app/archives.html?lang=en"/>
   </url>
 </urlset>

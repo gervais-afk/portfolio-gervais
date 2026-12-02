@@ -1,3 +1,5 @@
+> **Note de version — 2 décembre 2026.** Ce document conserve l’historique de la refonte du 16 novembre. Le positionnement et les UE ont depuis été mis à jour ; voir `PLAN_REFONTE.md` pour l’état courant (Applied AI Engineer, M2 en cours, preuves par projet et archives audio séparées).
+
 # Portfolio et CV — livraison locale du 16 novembre 2026
 
 ## Périmètre

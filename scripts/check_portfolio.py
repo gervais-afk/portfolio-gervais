@@ -32,7 +32,9 @@ with sync_playwright() as pw:
     assert page.locator('.secondary-card').count() == 3
     assert page.locator('.journey-item').count() == 4
     assert page.locator('[data-i18n]').evaluate_all('(els)=>els.every(el=>window.PORTFOLIO_CONTENT.fr.ui[el.dataset.i18n]!==undefined)')
-    assert not page.locator('audio').get_attribute('src')
+    assert page.locator('audio').count() == 0
+    assert page.locator('.project-evidence').count() == 3
+    assert page.locator('#coursework .course-item').count() == 17
     assert page.evaluate("performance.getEntriesByType('resource').filter(r=>r.name.includes('/audio/')).length") == 0
     record('Initial audio requests', 0)
     page.evaluate('document.fonts.ready')
@@ -128,13 +130,17 @@ with sync_playwright() as pw:
         image.evaluate('(el)=>{el.loading="eager";}')
         image.evaluate('(el)=>el.decode()')
     page.screenshot(path=str(OUT / 'portfolio_fr_mobile.png'), full_page=True)
-    # Audio selection never auto-plays or preloads media.
-    page.locator('#audio-details summary').click()
+    # The audio archive is a separate page and makes no media request before an explicit click.
+    page.goto(BASE + '/archives.html?lang=fr')
     assert page.locator('audio').get_attribute('preload') == 'none'
-    assert page.locator('audio').evaluate('(el)=>el.paused')
+    assert not page.locator('audio').get_attribute('src')
+    assert page.evaluate("performance.getEntriesByType('resource').filter(r=>r.name.includes('/audio/')).length") == 0
     page.locator('#audio-select').select_option('5')
+    assert not page.locator('audio').get_attribute('src')
+    page.locator('#load-track').click()
     assert 'aviation_security' in page.locator('audio').get_attribute('src')
-    assert page.locator('audio').evaluate('(el)=>el.paused')
+    page.locator('audio').evaluate('(el)=>el.pause()')
+    record('Separate audio archive, explicit loading only', 'OK')
     for filename in page.evaluate('Array.from(document.scripts).map(s=>s.src)'):
         assert filename.startswith(BASE)
     # CV Web print one page A4, all text selectable, desktop and mobile fit.
@@ -198,6 +204,7 @@ with sync_playwright() as pw:
     assert fallback.locator('.journey-item').count() == 4
     assert fallback.locator('.skill-card').count() == 3
     assert fallback.locator('.article-card').count() == 2
+    assert fallback.locator('.course-item').count() == 17
     record('French static fallback', 'complete')
     assert not errors, errors
     assert not failures, failures

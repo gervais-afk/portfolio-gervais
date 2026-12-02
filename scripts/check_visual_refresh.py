@@ -23,13 +23,15 @@ with sync_playwright() as pw:
             page.goto(BASE + '/?lang=' + lang)
             page.evaluate('document.fonts.ready')
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (lang, width, 'overflow')
-            assert page.locator('.hero-role').inner_text() == ('Ingénieur IA & Architecte Data' if lang == 'fr' else 'AI Engineer & Data Architect')
+            assert page.locator('.hero-role').inner_text() == page.evaluate('window.PORTFOLIO_CONTENT[document.documentElement.lang].ui.hero_role')
+            assert page.locator('.project-evidence').count() == 3
+            assert page.locator('#coursework .course-item').count() == 17
             for selector in ['.hero-copy', '.portrait-frame', '.project-copy', '.project-visual', '.email-address']:
                 for element in page.locator(selector).all():
                     box = element.bounding_box()
                     assert box and box['x'] >= -1 and box['x'] + box['width'] <= width + 1, (lang, width, selector, box)
             # Genuine prose should never require tiny type, including tablet layouts.
-            for selector in ['.hero-description', '.project-description', '.skill-card > p:not(.tools)', '.article-card > p:not(.eyebrow)']:
+            for selector in ['.hero-description', '.project-description', '.project-brief p', '.skill-card > p:not(.tools)', '.article-card > p:not(.eyebrow)']:
                 for element in page.locator(selector).all():
                     size = element.evaluate('(el)=>parseFloat(getComputedStyle(el).fontSize)')
                     assert size >= 14, (lang, width, selector, size)

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Archives audio · KOA Marie Gervais Nelly</title>
+  <meta name="description" content="Archives de six synthèses NotebookLM sur les projets IA, BTP, données et sûreté de KOA Marie Gervais Nelly.">
+  <meta name="theme-color" content="#f8f6f0">
+  <link rel="canonical" href="https://portfolio-gervais.vercel.app/archives.html">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=864406646f">
+  <script src="translations.js?v=aafe877586" defer></script>
+  <script src="archives.js?v=3b91691506" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#archive-main" data-i18n="skip">Aller au contenu</a>
+  <header class="archive-header">
+    <div class="container archive-header-inner">
+      <a class="brand" href="index.html?lang=fr" data-portfolio-link><span class="brand-mark">kg<span>.</span></span><span class="brand-name">Gervais Koa<span>IA &amp; DATA</span></span></a>
+      <div class="archive-header-actions">
+        <a class="text-link" href="index.html?lang=fr" data-portfolio-link><span aria-hidden="true">←</span><span data-i18n="archive_back">Retour au portfolio</span></a>
+        <div class="language-switch" role="group" aria-label="Langue / Language"><button type="button" data-lang="fr" aria-pressed="true" lang="fr">FR</button><span aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button></div>
+      </div>
+    </div>
+  </header>
+  <main id="archive-main" class="container archive-main">
+    <p class="eyebrow" data-i18n="archive_teaser_eyebrow">ARCHIVES · AUDIO</p>
+    <h1 data-i18n="audio_title">Archives audio</h1>
+    <p class="archive-intro" data-i18n="archive_intro">Six synthèses NotebookLM, conservées dans leur langue d’origine comme archives éditoriales.</p>
+    <section class="archive-panel" aria-labelledby="archive-panel-title">
+      <div class="archive-panel-heading"><h2 id="archive-panel-title" data-i18n="audio_summary">6 synthèses NotebookLM</h2><span>FR / EN</span></div>
+      <p class="archive-notice" data-i18n="audio_notice">Archives générées par IA : elles peuvent décrire des versions antérieures des projets et ne constituent pas des preuves de performance.</p>
+      <label for="audio-select" data-i18n="audio_label">Choisir une synthèse audio</label>
+      <select id="audio-select">
+        <option value="0">01 — Vue d’ensemble / Overview · FR</option>
+        <option value="1">02 — Architecture IA / AI architecture · FR</option>
+        <option value="2">03 — BTP &amp; Sahel / Construction &amp; Sahel · FR</option>
+        <option value="3">04 — Fonctionnement hors ligne / Offline design · FR</option>
+        <option value="4">05 — Construction &amp; Health · EN</option>
+        <option value="5">06 — Aviation Security · EN</option>
+      </select>
+      <div class="archive-player-row">
+        <button type="button" class="button button-dark" id="load-track"><span data-i18n="archive_play">Écouter la piste</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z"/></svg></button>
+        <audio id="archive-player" controls preload="none" aria-label="Synthèse audio NotebookLM"></audio>
+      </div>
+      <p class="audio-status" role="status"></p>
+      <p class="small-note" data-i18n="audio_language">Les pistes restent dans leur langue d’origine.</p>
+    </section>
+  </main>
+  <footer class="container site-footer"><p>© <span id="year">2026</span> KOA Marie Gervais Nelly<span class="footer-note" data-i18n="footer_note">Comprendre les données. Construire avec méthode.</span></p><a href="index.html?lang=fr" data-portfolio-link data-i18n="archive_back">Retour au portfolio</a></footer>
+  <noscript><p class="noscript-note">Activez JavaScript pour charger les pistes audio. / Enable JavaScript to load the audio tracks.</p></noscript>
+</body>
+</html>
