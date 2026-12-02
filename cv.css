@@ -89,7 +89,6 @@ a:hover { color: var(--teal); }
 /* ── A4 sheet ─────────────────────────────────────────────────────────────── */
 .sheet {
   width: 210mm; min-height: 297mm; margin: auto; position: relative;
-  overflow: hidden;
   padding: 6.5mm 11mm 7mm;
   background: #fff;
   border-radius: 4mm;
