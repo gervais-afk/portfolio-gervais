@@ -104,16 +104,6 @@ p { margin: 0 0 1mm; }
 
 /* ── Masthead ─────────────────────────────────────────────────────────────── */
 .identity { margin: -6.5mm -11mm 0; position: relative; }
-/* Opaque teal disc behind portrait and bleeding onto the contact strip — the presentation PDF's signature geometry. */
-.identity::after {
-  content: "";
-  position: absolute; z-index: 2;
-  top: -33.85mm; right: -28.2mm;
-  width: 84.6mm; height: 84.6mm; border-radius: 50%;
-  background: #0F6B63;
-  print-color-adjust: exact; -webkit-print-color-adjust: exact;
-  pointer-events: none;
-}
 .identity-main {
   position: relative;
   display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
@@ -130,6 +120,16 @@ p { margin: 0 0 1mm; }
   border-bottom: 2.6pt solid var(--teal);
   overflow: hidden;
   border-radius: 4mm 4mm 0 0;
+}
+/* Opaque teal disc behind the portrait, clipped to the masthead — never spills onto the contact strip. */
+.identity-main::after {
+  content: "";
+  position: absolute; z-index: 2;
+  top: -33.85mm; right: -28.2mm;
+  width: 84.6mm; height: 84.6mm; border-radius: 50%;
+  background: #0F6B63;
+  print-color-adjust: exact; -webkit-print-color-adjust: exact;
+  pointer-events: none;
 }
 .identity-copy { grid-column: 1; grid-row: 1; min-width: 0; position: relative; z-index: 3; }
 h1 { margin: 0; line-height: 1.02; font-weight: 800; }
@@ -171,11 +171,12 @@ h1 { margin: 0; line-height: 1.02; font-weight: 800; }
 address {
   padding: 2.2mm 11mm 1.6mm;
   position: relative; z-index: 3;
-  background: transparent; border-bottom: .5pt solid var(--line-soft);
+  background: #fff; border-bottom: .5pt solid var(--line-soft);
   font-style: normal; font-size: 8pt;
 }
 .contact-row { display: grid; grid-template-columns: 1fr 1fr; align-items: center; column-gap: 4mm; row-gap: .8mm; margin-top: .9mm; font-size: 7.6pt; }
-.contact-row:first-child { display: flex; justify-content: space-between; gap: 3mm; margin-top: 0; font-size: 8.5pt; }
+.contact-group { display: inline-flex; align-items: center; gap: 5mm; flex-wrap: wrap; }
+.contact-row--primary { grid-template-columns: 1fr 1fr; margin-top: 0; font-size: 8.5pt; }
 .contact-row + .contact-row { border-top: .5pt dotted var(--line-soft); padding-top: .9mm; }
 .contact { display: inline-flex; align-items: center; gap: 1.4mm; text-decoration: none; white-space: nowrap; color: #33414d; }
 .contact:hover { color: var(--teal-deep); }
@@ -292,7 +293,7 @@ h3 {
   .identity-main { padding: 22px 20px; column-gap: 16px; border-radius: 6px 6px 0 0; }
   .address { padding: 16px 20px 12px; }
   .contact-row { gap: 6px 18px; font-size: 10.5pt; }
-  .contact-row:first-child { flex-wrap: wrap; justify-content: flex-start; gap: 6px 18px; }
+  .contact-group { gap: 6px 18px; }
   .contact { white-space: normal; overflow-wrap: anywhere; min-height: 26px; font-size: 11px; }
   .contact svg { width: 13px; height: 13px; }
   .family-name { font-size: 34px; }
@@ -343,7 +344,8 @@ h3 {
   .cv-photo { width: 72px; height: 92px; margin: 0; border-radius: 4px; border-left: 0; }
   address { padding: 12px 16px 10px; }
   .contact-row { grid-template-columns: 1fr; gap: 5px; }
-  .contact-row:first-child { gap: 5px 15px; }
+  .contact-row--primary { grid-template-columns: 1fr; row-gap: 5px; }
+  .contact-group { gap: 5px 15px; }
   h2 { font-size: 13px; }
   .toolbar a:not(.back), .toolbar button { padding: 8px 10px; font-size: 11px; min-height: 38px; }
 }
